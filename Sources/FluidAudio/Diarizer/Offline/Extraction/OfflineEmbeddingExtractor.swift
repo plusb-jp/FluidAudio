@@ -636,7 +636,7 @@ struct OfflineEmbeddingExtractor {
                 }
 
                 let cleanSum = VDSPOperations.sum(cleanMask)
-                let minActiveRatio: Float = 0.2
+                let minActiveRatio = config.embeddingMinActiveRatio
                 if cleanSum < Float(frameCount) * minActiveRatio {
                     maskPreparationDuration += maskStart.duration(to: clock.now)
                     emptyMaskCount += 1
